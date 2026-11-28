@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <rect width="600" height="800" fill="#DCD9CE"/>
+  <path d="M90 60h420l20 40v600l-20 40H90l-20-40V100z" fill="#FBFAF6" stroke="#1F1E1B" stroke-width="3"/>
+  <path d="M80 92h440M80 708h440" stroke="#1F1E1B" stroke-width="2" stroke-dasharray="6 6"/>
+  <rect x="72" y="110" width="456" height="130" fill="#1F1E1B"/>
+  <text x="300" y="196" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="58" letter-spacing="2" fill="#FBFAF6">SURAKSHA</text>
+  <path d="M72 240h456v70L72 400z" fill="#B9E3D3"/>
+  <path d="M72 400l456-90v18L72 418z" fill="#1F1E1B"/>
+  <text x="110" y="520" font-family="Arial, sans-serif" font-weight="bold" font-size="120" fill="#1F1E1B" letter-spacing="-4">OPC 53</text>
+  <text x="114" y="575" font-family="Arial, sans-serif" font-size="34" letter-spacing="10" fill="#1F1E1B">CEMENT</text>
+  <circle cx="440" cy="625" r="62" fill="#F8DFA6" stroke="#1F1E1B" stroke-width="3"/>
+  <text x="440" y="628" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="40" fill="#1F1E1B">50</text>
+  <text x="440" y="658" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" letter-spacing="3" fill="#1F1E1B">KG</text>
+  <text x="114" y="640" font-family="Arial, sans-serif" font-size="17" fill="#1F1E1B">Built to last. Made in Gujarat.</text>
+  <text x="114" y="668" font-family="Arial, sans-serif" font-size="14" fill="#6B6A63">Store in a dry place · Use within 90 days</text>
+</svg>

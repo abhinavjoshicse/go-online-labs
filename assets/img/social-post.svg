@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#CFCBEE"/>
+  <circle cx="580" cy="360" r="200" fill="#F2C4D3"/>
+  <g transform="rotate(-8 560 380)">
+    <path d="M460 190h200l20 30v330l-20 30H460l-20-30V220z" fill="#B9E3D3" stroke="#1F1E1B" stroke-width="3"/>
+    <rect x="460" y="280" width="200" height="150" fill="#FBFAF6" stroke="#1F1E1B" stroke-width="2"/>
+    <text x="560" y="345" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#1F1E1B">Little</text>
+    <text x="560" y="385" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#1F1E1B">Sprouts</text>
+    <text x="560" y="410" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" letter-spacing="3" fill="#1F1E1B">MANGO · OAT</text>
+  </g>
+  <text x="60" y="110" font-family="Arial, sans-serif" font-size="20" letter-spacing="5" fill="#1F1E1B">NEW FLAVOUR</text>
+  <text x="60" y="220" font-family="Georgia, serif" font-size="96" fill="#1F1E1B" letter-spacing="-3">Mango</text>
+  <text x="60" y="310" font-family="Georgia, serif" font-style="italic" font-size="96" fill="#1F1E1B" letter-spacing="-3">morning</text>
+  <text x="60" y="380" font-family="Arial, sans-serif" font-size="24" fill="#1F1E1B">No added sugar.</text>
+  <text x="60" y="414" font-family="Arial, sans-serif" font-size="24" fill="#1F1E1B">Made for small hands.</text>
+  <rect x="60" y="640" width="220" height="56" rx="28" fill="#1F1E1B"/>
+  <text x="170" y="675" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#CFCBEE">Swipe to see →</text>
+  <g fill="#1F1E1B"><circle cx="640" cy="740" r="7"/><circle cx="666" cy="740" r="7" opacity="0.3"/><circle cx="692" cy="740" r="7" opacity="0.3"/><circle cx="718" cy="740" r="7" opacity="0.3"/></g>
+</svg>

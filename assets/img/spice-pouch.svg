@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs><pattern id="d" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="3" fill="#E8A483"/></pattern></defs>
+  <rect width="600" height="800" fill="#F2C4D3"/>
+  <path d="M130 90h340l30 60-20 560H120l-20-560z" fill="#F5C9B6" stroke="#1F1E1B" stroke-width="3"/>
+  <path d="M130 90h340l30 60-20 560H120l-20-560z" fill="url(#d)"/>
+  <path d="M110 140h380" stroke="#1F1E1B" stroke-width="2" stroke-dasharray="4 6"/>
+  <circle cx="300" cy="115" r="9" fill="#F2C4D3" stroke="#1F1E1B" stroke-width="2"/>
+  <rect x="150" y="250" width="300" height="320" rx="4" fill="#FBFAF6" stroke="#1F1E1B" stroke-width="2"/>
+  <text x="300" y="330" text-anchor="middle" font-family="Georgia, serif" font-size="62" fill="#1F1E1B" letter-spacing="-1">Basera</text>
+  <path d="M190 355h220" stroke="#E8A483" stroke-width="3"/>
+  <text x="300" y="410" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="40" fill="#1F1E1B">Garam masala</text>
+  <text x="300" y="450" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" letter-spacing="4" fill="#6B6A63">STONE-GROUND · SMALL BATCH</text>
+  <rect x="245" y="490" width="110" height="40" rx="20" fill="#1F1E1B"/>
+  <text x="300" y="516" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#FBFAF6">200 g</text>
+</svg>

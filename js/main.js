@@ -54,6 +54,30 @@ const FAQS_SERVICES = [
   { q: 'How does payment work?', a: 'Fifty percent upfront, the remainder split across milestones or due on delivery for smaller projects. Custom quotes for ongoing retainers.' }
 ];
 
+/* Work page samples. PLACEHOLDERS: swap `src` / `image` for the studio's own files. */
+const VIDEOS = [
+  { title: 'Product reel — 10s social cut', type: 'Social reel', duration: '0:10', src: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_5MB.mp4', description: 'A fast vertical-first cut with punch-in zooms, beat-matched transitions and burned-in captions for silent autoplay.', tags: ['Edit', 'Captions', 'Sound'] },
+  { title: 'Brand film — mood teaser', type: 'Brand film', duration: '0:10', src: 'https://test-videos.co.uk/vids/sintel/mp4/h264/720/Sintel_720_10s_5MB.mp4', description: 'A cinematic teaser built around one emotional beat: graded warm, scored, and cut to hold attention before the logo lands.', tags: ['Colour grade', 'Score', 'Titles'] },
+  { title: 'Ambient loop — retail screen', type: 'Motion loop', duration: '0:10', src: 'https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_5MB.mp4', description: 'A seamless loop for in-store displays, colour-matched to the brand palette and exported for 4K signage players.', tags: ['Loop', 'Colour', '4K export'] }
+];
+
+/* `before` names the CSS filter that simulates the unedited photo (see .compare-before--*) */
+const PHOTO_EDITS = [
+  { title: 'Colour grade — interior campaign', type: 'Colour grading', image: 'https://picsum.photos/seed/goonline-interior/1200/800', before: 'flat', note: 'Flat camera profile graded to a warm, consistent campaign look.' },
+  { title: 'Exposure recovery — outdoor shoot', type: 'Retouching', image: 'https://picsum.photos/seed/goonline-landscape/1200/800', before: 'dark', note: 'Underexposed RAW lifted, shadows recovered and highlights held.' },
+  { title: 'Restoration — archive photo', type: 'Restoration', image: 'https://picsum.photos/seed/goonline-archive/1200/800', before: 'faded', note: 'A faded print scan with its contrast and colour rebuilt.' }
+];
+
+const GRAPHICS = [
+  { title: 'Festive sale poster', type: 'Campaign', tone: 'social', image: 'assets/img/festive-poster.svg', width: 600, height: 800 },
+  { title: 'Logo marks', type: 'Branding', tone: 'branding', image: 'assets/img/logo-marks.svg', width: 800, height: 800 },
+  { title: 'Cement bag front panel', type: 'Packaging', tone: 'packaging', image: 'assets/img/cement-bag.svg', width: 600, height: 800 },
+  { title: 'Business cards', type: 'Stationery', tone: 'print', image: 'assets/img/business-cards.svg', width: 800, height: 560 },
+  { title: 'Event poster', type: 'Print', tone: 'print', image: 'assets/img/event-poster.svg', width: 600, height: 800 },
+  { title: 'Launch post', type: 'Social', tone: 'social', image: 'assets/img/social-post.svg', width: 800, height: 800 },
+  { title: 'Spice pouch', type: 'Packaging', tone: 'packaging', image: 'assets/img/spice-pouch.svg', width: 600, height: 800 }
+];
+
 const ICONS = {
   pen: '<path d="M4 20l1-5 11-11 4 4-11 11-5 1z"/><path d="M14 5l4 4" fill="none"/>',
   box: '<path d="M4 8l8-4 8 4-8 4-8-4z"/><path d="M4 8v9l8 4 8-4V8" fill="none"/><path d="M12 12v9" />',
@@ -90,6 +114,9 @@ function init() {
   initAccordion();
   initTeam();
   initTimeline();
+  initVideoReel();
+  initCompare();
+  initGallery();
   initUnderlines();
   initContactForm();
   initScrollReveal();
@@ -190,7 +217,7 @@ function trapFocus(e, nodeList) {
 function initPageTransition() {
   const panel = document.querySelector('[data-page-wipe]');
   if (!panel || REDUCED) return;
-  const colors = { 'index.html': 'blue', '': 'blue', 'services.html': 'mint', 'about.html': 'peach', 'contact.html': 'lilac' };
+  const colors = { 'index.html': 'blue', '': 'blue', 'work.html': 'butter', 'services.html': 'mint', 'about.html': 'peach', 'contact.html': 'lilac' };
   const here = location.pathname.split('/').pop() || 'index.html';
 
   // returning via the back button restores a covered page from cache
@@ -618,6 +645,108 @@ function initTimeline() {
       <p>${t.text}</p>
     </div>`).join('');
   el.setAttribute('data-reveal-group', '');
+}
+
+/* work page video reel: one main player, a clickable playlist of samples */
+function initVideoReel() {
+  const root = document.querySelector('[data-reel]');
+  if (!root) return;
+  const video = root.querySelector('[data-reel-video]');
+  const playBtn = root.querySelector('[data-reel-play]');
+  const list = root.querySelector('[data-reel-list]');
+
+  list.innerHTML = VIDEOS.map((v, i) => `
+    <li>
+      <button class="reel-item" type="button" data-reel-index="${i}" aria-pressed="false">
+        <span class="reel-thumb"><video src="${v.src}#t=1" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video><span class="reel-duration">${v.duration}</span></span>
+        <span class="reel-item-text"><span class="tag tone-print">${v.type}</span><strong>${v.title}</strong></span>
+      </button>
+    </li>`).join('');
+  const items = list.querySelectorAll('[data-reel-index]');
+
+  const load = (i, autoplay) => {
+    const v = VIDEOS[i];
+    video.src = v.src;
+    video.setAttribute('aria-label', v.title);
+    root.querySelector('[data-reel-title]').textContent = v.title;
+    root.querySelector('[data-reel-desc]').textContent = v.description;
+    root.querySelector('[data-reel-tags]').innerHTML = v.tags.map(t => `<span class="chip-static">${t}</span>`).join('');
+    items.forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
+    root.classList.remove('is-playing');
+    if (autoplay) video.play().catch(() => {});
+  };
+
+  items.forEach(b => b.addEventListener('click', () => load(parseInt(b.dataset.reelIndex, 10), true)));
+  playBtn.addEventListener('click', () => video.play().catch(() => {}));
+  video.addEventListener('play', () => root.classList.add('is-playing'));
+  video.addEventListener('pause', () => root.classList.remove('is-playing'));
+  video.addEventListener('ended', () => root.classList.remove('is-playing'));
+
+  // hovering a playlist thumbnail previews it silently
+  list.querySelectorAll('.reel-item').forEach(b => {
+    const thumb = b.querySelector('video');
+    b.addEventListener('mouseenter', () => { if (!REDUCED) thumb.play().catch(() => {}); });
+    b.addEventListener('mouseleave', () => { thumb.pause(); thumb.currentTime = 1; });
+  });
+
+  load(0, false);
+}
+
+/* before/after comparison sliders; the range input keeps them keyboard and screen-reader friendly */
+function initCompare() {
+  const grid = document.querySelector('[data-compare-grid]');
+  if (!grid) return;
+  const tones = ['web', 'social', 'signage'];
+  grid.innerHTML = PHOTO_EDITS.map((p, i) => `
+    <figure class="compare-card tone-${tones[i % tones.length]}" data-reveal>
+      <div class="compare" data-compare>
+        <img class="compare-after" src="${p.image}" alt="${p.title}, after editing" loading="lazy" width="1200" height="800">
+        <img class="compare-before compare-before--${p.before}" src="${p.image}" alt="" aria-hidden="true" loading="lazy" width="1200" height="800">
+        <span class="compare-label compare-label--before" aria-hidden="true">Before</span>
+        <span class="compare-label compare-label--after" aria-hidden="true">After</span>
+        <span class="compare-handle" aria-hidden="true"><span></span></span>
+        <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Reveal before and after: ${p.title}">
+      </div>
+      <figcaption><span class="tag">${p.type}</span><strong>${p.title}</strong><span class="text-muted">${p.note}</span></figcaption>
+    </figure>`).join('');
+  grid.setAttribute('data-reveal-group', '');
+
+  grid.querySelectorAll('[data-compare]').forEach(box => {
+    const range = box.querySelector('.compare-range');
+    const set = (v) => { box.style.setProperty('--pos', `${v}%`); range.value = v; };
+    range.addEventListener('input', () => set(range.value));
+
+    // a one-time sweep when it scrolls into view hints that the handle moves
+    if (REDUCED) return;
+    const io = new IntersectionObserver((entries, obs) => {
+      if (!entries[0].isIntersecting) return;
+      obs.disconnect();
+      const keys = [50, 28, 72, 50], dur = 1600, t0 = performance.now() + 500;
+      const tick = (now) => {
+        if (document.activeElement === range) return;
+        const t = Math.max(0, Math.min(1, (now - t0) / dur));
+        const seg = Math.min(keys.length - 2, Math.floor(t * (keys.length - 1)));
+        const local = t * (keys.length - 1) - seg;
+        const ease = 0.5 - Math.cos(local * Math.PI) / 2;
+        set(Math.round(keys[seg] + (keys[seg + 1] - keys[seg]) * ease));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.5 });
+    io.observe(box);
+  });
+}
+
+/* graphic design gallery rendered from GRAPHICS */
+function initGallery() {
+  const grid = document.querySelector('[data-gallery]');
+  if (!grid) return;
+  grid.innerHTML = GRAPHICS.map(g => `
+    <figure class="gallery-item tone-${g.tone}" data-reveal>
+      <div class="gallery-frame"><img src="${g.image}" alt="${g.title} — sample ${g.type.toLowerCase()} design" loading="lazy" width="${g.width}" height="${g.height}"></div>
+      <figcaption><strong>${g.title}</strong><span class="tag">${g.type}</span></figcaption>
+    </figure>`).join('');
+  grid.setAttribute('data-reveal-group', '');
 }
 
 /* contact form: blur/submit validation, then a mailto: handoff with no backend */

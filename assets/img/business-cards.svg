@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+  <rect width="800" height="560" fill="#E8E4D8"/>
+  <g transform="rotate(-7 330 230)">
+    <rect x="120" y="90" width="420" height="250" rx="6" fill="#1F1E1B"/>
+    <g fill="#CFCBEE"><rect x="300" y="160" width="20" height="100"/><rect x="362" y="160" width="20" height="100"/><path d="M300 160h20l62 100h-20z"/></g>
+  </g>
+  <g transform="rotate(5 480 330)">
+    <rect x="270" y="210" width="420" height="250" rx="6" fill="#FBFAF6" stroke="#DCD9CE"/>
+    <rect x="270" y="210" width="12" height="250" fill="#CFCBEE"/>
+    <text x="315" y="285" font-family="Georgia, serif" font-size="32" fill="#1F1E1B">Rhea Desai</text>
+    <text x="315" y="315" font-family="Arial, sans-serif" font-size="16" fill="#6B6A63">Export sales lead</text>
+    <text x="315" y="400" font-family="Arial, sans-serif" font-size="15" fill="#1F1E1B">rhea@nimbustextiles.example</text>
+    <text x="315" y="424" font-family="Arial, sans-serif" font-size="15" fill="#1F1E1B">Ring Road, Surat</text>
+    <text x="650" y="424" text-anchor="end" font-family="Arial, sans-serif" font-size="13" letter-spacing="4" fill="#1F1E1B">NIMBUS</text>
+  </g>
+</svg>
